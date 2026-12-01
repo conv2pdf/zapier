@@ -1,6 +1,6 @@
 # Conv2pdf for Zapier
 
-The Zapier integration of the [Conv2pdf API](https://conv2pdf.com/en/api/): it converts documents, images, iPhone photos, e-books, PostScript, XPS, Markdown and HTML files and web pages to PDF, and merges, splits, rotates, numbers, watermarks, compresses, protects, unlocks and converts PDFs, hosted in the EU (France).
+The Zapier integration of the [Conv2pdf API](https://conv2pdf.com/en/api/): it converts documents, images, iPhone photos, e-books, PostScript, XPS, Markdown and HTML files and web pages to PDF, and merges, splits, rotates, numbers, watermarks, compresses, protects, unlocks and converts PDFs, hosted in the EU.
 
 It is published on Zapier: [Conv2pdf integrations](https://zapier.com/apps/conv2pdf/integrations). AI assistants can also call its actions through Zapier MCP.
 
