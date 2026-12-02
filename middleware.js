@@ -101,9 +101,9 @@ function rangeCause(body) {
 // the response body. Halted: the problem is this file or this run, the Zap stays on.
 // Failed: the account needs the user's attention.
 const HALTED = {
-  file_too_large: `The file is larger than your Conv2pdf plan allows: 10 MB per file on the Dev plan, 200 MB on paid plans. Plans: ${PRICING_URL}`,
+  file_too_large: `The file is larger than your Conv2pdf account allows: 10 MB per file during the free trial, 200 MB from the first pack. Pricing: ${PRICING_URL}`,
   payload_too_large: 'The request is larger than Conv2pdf accepts: 220 MB for the files and fields together.',
-  plan_limit_files: `Your Conv2pdf plan does not merge that many files at once: 2 on the Dev plan, up to 20 on paid plans. Plans: ${PRICING_URL}`,
+  plan_limit_files: `Your Conv2pdf account does not merge that many files at once: 2 during the free trial, up to 20 from the first pack. Pricing: ${PRICING_URL}`,
   not_enough_files: 'Merging needs at least 2 PDFs.',
   too_many_files: 'Conv2pdf merges up to 20 PDFs at a time.',
   unsupported_content: (body) =>
@@ -157,9 +157,9 @@ const HALTED = {
 };
 
 const FAILED = {
-  account_not_provisioned: `This API key has no Conv2pdf API plan. Choose one at ${PRICING_URL}`,
-  quota_exceeded: `The Conv2pdf quota of this API key is used up. Paid plans renew it every month, the Dev trial does not. Plans: ${PRICING_URL}`,
-  credits_expired: `The Conv2pdf trial credits have expired. Choose a plan to keep converting: ${PRICING_URL}`,
+  account_not_provisioned: `This API key has no Conv2pdf API account. Open the Developer tab of your Conv2pdf dashboard: ${KEYS_URL}`,
+  quota_exceeded: `The Conv2pdf balance of this API key is used up. Buy a pack to keep converting: ${PRICING_URL}`,
+  credits_expired: `The Conv2pdf balance of this API key has expired. Buy a pack to keep converting: ${PRICING_URL}`,
   file_expired: 'The converted file is no longer available on Conv2pdf.',
   job_deleted: 'The conversion was deleted on Conv2pdf before it could be downloaded.',
 };

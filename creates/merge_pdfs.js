@@ -24,7 +24,7 @@ module.exports = {
         list: true,
         type: 'file',
         helpText:
-          'The PDFs to merge, one per line, in the order they should appear. The Dev plan merges 2 files at a time, paid plans up to 20.',
+          'The PDFs to merge, one per line, in the order they should appear. Merging takes 2 files at a time during the free trial, up to 20 from the first pack.',
       },
     ],
     perform,

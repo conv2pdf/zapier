@@ -21,7 +21,7 @@ module.exports = {
         required: true,
         type: 'file',
         helpText:
-          'A Word, Excel, PowerPoint, OpenDocument or Apple Pages file: map a file from an earlier step or paste a public URL. Up to 10 MB on the Dev plan, 200 MB on paid plans. Numbers and Keynote files are not converted: export them to PDF from the app.',
+          'A Word, Excel, PowerPoint, OpenDocument or Apple Pages file: map a file from an earlier step or paste a public URL. Up to 10 MB during the free trial, 200 MB from the first pack. Numbers and Keynote files are not converted: export them to PDF from the app.',
       },
     ],
     perform,

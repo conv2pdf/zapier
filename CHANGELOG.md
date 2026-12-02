@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- The Conv2pdf API sells packs, paid once and valid 12 months from the latest pack, instead of monthly plans. A balance used up or expired gets a message that points to the packs, and the messages, the help of the Document field of Convert Office Document to PDF (create/convert_office_to_pdf) and of the PDF files field of Merge PDFs (create/merge_pdfs), and the README give the size and merge limits of the free trial and of the packs.
+
 ## 1.5.0
 
 - New action: Convert Markdown to PDF (create/convert_markdown_to_pdf) converts a Markdown file (.md) to PDF, laid out as GitHub shows it: tables, task lists, highlighted code and math included. The text must be saved as UTF-8.

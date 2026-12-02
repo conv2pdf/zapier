@@ -46,7 +46,7 @@ describe('Convert Office Document to PDF', () => {
       .reply(200, 'DOCX-BYTES', { 'Content-Type': DOCX, 'Content-Disposition': 'attachment; filename="demo.docx"' });
     api()
       .post('/v1/convert/office-to-pdf', (body) => body.includes('filename="demo.docx"') && body.includes('DOCX-BYTES'))
-      .reply(200, { job_id: 'job1', status: 'success', size_bytes: 13, quota: { used: 8, quota: 300 } });
+      .reply(200, { job_id: 'job1', status: 'success', size_bytes: 13, quota: { used: 8, quota: 100 } });
     mockDownloadAndDelete('job1', '%PDF-1.7 fake', 'demo.pdf', 'application/pdf');
 
     const result = await appTester(perform('convert_office_to_pdf'), bundleFor({ file: `${SOURCE}/docs/demo` }));
@@ -56,7 +56,7 @@ describe('Convert Office Document to PDF', () => {
       file_name: 'demo.pdf',
       size_bytes: 13,
       quota_used: 8,
-      quota: 300,
+      quota: 100,
     });
     const [, buffer, fileName, type] = stash.mock.calls[0];
     expect(buffer.toString()).toBe('%PDF-1.7 fake');
@@ -105,11 +105,18 @@ describe('Conv2pdf errors', () => {
     return appTester(perform('convert_office_to_pdf'), bundleFor({ file: `${SOURCE}/a.docx` })).catch((e) => e);
   };
 
-  it('fails, without retrying, when the quota is used up', async () => {
+  it('fails, without retrying, when the balance is used up', async () => {
     const error = await convertWith(429, { error: 'quota_exceeded' });
 
     expect(error.name).toBe('AppError');
-    expect(error.message).toMatch(/quota of this API key is used up/);
+    expect(error.message).toMatch(/balance of this API key is used up\. Buy a pack/);
+  });
+
+  it('fails, without retrying, when the balance has expired', async () => {
+    const error = await convertWith(402, { error: 'credits_expired' });
+
+    expect(error.name).toBe('AppError');
+    expect(error.message).toMatch(/balance of this API key has expired\. Buy a pack/);
   });
 
   it('retries after Retry-After when the key is rate-limited', async () => {
@@ -446,7 +453,7 @@ describe('Convert Web Page to PDF', () => {
         sent = body;
         return true;
       })
-      .reply(200, { job_id: 'jobU', status: 'success', quota: { used: 9, quota: 300 } });
+      .reply(200, { job_id: 'jobU', status: 'success', quota: { used: 9, quota: 100 } });
     mockDownloadAndDelete('jobU', '%PDF', 'example-com.pdf', 'application/pdf');
 
     const result = await appTester(perform('convert_url_to_pdf'), bundleFor({ url: ' https://example.com/pricing ' }));
@@ -813,7 +820,7 @@ describe('Definition', () => {
 
 describe('Authentication', () => {
   it('passes the connection test with a key that reads the quota', async () => {
-    api().get('/v1/quota').reply(200, { plan: 'dev', quota: 300, used: 7 });
+    api().get('/v1/quota').reply(200, { plan: 'dev', quota: 100, used: 7 });
 
     const response = await appTester(App.authentication.test, bundleFor({}, { isTestingAuth: true }));
 
