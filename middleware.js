@@ -62,12 +62,10 @@ const CONTENT_HINTS = {
   image_corrupt: 'This image is damaged or incomplete.',
   zip_corrupt: 'This file is damaged or incomplete.',
   msg: 'This file is an Outlook message (.msg), not a document: map its attachment instead.',
-  iwork_numbers:
-    'This file is a Numbers spreadsheet, which Conv2pdf does not convert: it would come out sliced column by column, without its charts. Open it in Numbers and choose File > Export To > PDF.',
   iwork_keynote:
     'This file is a Keynote presentation, which Conv2pdf does not convert: its titles and templates would come out overlapping. Open it in Keynote and choose File > Export To > PDF.',
   iwork:
-    'This file is an Apple iWork document. Conv2pdf converts Pages documents only, named with their .pages extension. For Numbers and Keynote, choose File > Export To > PDF in the app.',
+    'This file is an Apple iWork document. Conv2pdf converts Pages documents and Numbers spreadsheets, named with their .pages or .numbers extension. For Keynote, choose File > Export To > PDF in the app.',
 };
 
 // The fields the API names in `field` when a required one is empty.
@@ -140,6 +138,8 @@ const HALTED = {
   ps_blank_output:
     'This PostScript file draws no page: a file that only holds a font or a library of procedures, or whose program fails, produces none.',
   markdown_blank_output: 'This Markdown file has nothing to lay out: it is empty, or holds only its front matter.',
+  numbers_no_table:
+    'This Numbers file contains no table, and Conv2pdf converts only the tables of a Numbers file. For its charts, images and text boxes, open it in Numbers and choose File > Export To > PDF.',
   html_blank_output:
     'This HTML file prints as a blank page: nothing in it is drawn when printed. It may be empty, or hide its content for printing.',
   invalid_url: (body) => `This web page address cannot be converted. ${own(URL_CAUSES, body.cause) ?? ''}`.trim(),

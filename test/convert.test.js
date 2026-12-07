@@ -245,7 +245,7 @@ function refusedBy(key, tool, status, body, inputData = {}) {
   return appTester(perform(key), bundleFor({ file: `${SOURCE}/in.pdf`, ...inputData })).catch((e) => e);
 }
 
-describe('Apple Pages documents', () => {
+describe('Apple Pages and Numbers documents', () => {
   it('names a Pages file after its type, since only the name tells Pages from Numbers', async () => {
     source().get('/x/memo').reply(200, 'PAGES-BYTES', { 'Content-Type': 'application/vnd.apple.pages' });
     api()
@@ -258,14 +258,33 @@ describe('Apple Pages documents', () => {
     expect(result.file_name).toBe('memo.pdf');
   });
 
-  it('explains that Numbers files are not converted', async () => {
+  it('names a Numbers file after its type, so that it is not taken for a Pages document', async () => {
+    source().get('/x/budget').reply(200, 'NUMBERS-BYTES', { 'Content-Type': 'application/vnd.apple.numbers' });
+    api()
+      .post('/v1/convert/office-to-pdf', (body) => body.includes('filename="budget.numbers"'))
+      .reply(200, { job_id: 'job-numbers', status: 'success' });
+    mockDownloadAndDelete('job-numbers', '%PDF', 'budget.pdf', 'application/pdf');
+
+    const result = await appTester(perform('convert_office_to_pdf'), bundleFor({ file: `${SOURCE}/x/budget` }));
+
+    expect(result.file_name).toBe('budget.pdf');
+  });
+
+  it('explains a Numbers file with no table: only the tables of a Numbers file are converted', async () => {
+    const error = await refusedBy('convert_office_to_pdf', 'office-to-pdf', 422, { error: 'numbers_no_table' });
+
+    expect(error.name).toBe('HaltedError');
+    expect(error.message).toMatch(/contains no table.*only the tables of a Numbers file.*Export To > PDF/);
+  });
+
+  it('explains an Apple file named without its extension', async () => {
     const error = await refusedBy('convert_office_to_pdf', 'office-to-pdf', 415, {
       error: 'unsupported_content',
-      detected_type: 'iwork_numbers',
+      detected_type: 'iwork',
     });
 
     expect(error.name).toBe('HaltedError');
-    expect(error.message).toMatch(/Numbers spreadsheet.*Export To > PDF/);
+    expect(error.message).toMatch(/Pages documents and Numbers spreadsheets, named with their \.pages or \.numbers extension/);
   });
 });
 

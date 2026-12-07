@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2
+
+- The Conv2pdf API converts Apple Numbers spreadsheets (`.numbers`) since December 6, as their tables only, without their charts, images or text boxes. The help of the Document field of Convert Office Document to PDF (create/convert_office_to_pdf), the README and the message for an Apple file named without its extension no longer say that Numbers is not converted, and a Numbers file with no table gets a message that says so.
+- A Numbers file without an extension in its name gets `.numbers` from its type, as a Pages file gets `.pages`: Conv2pdf refused it before.
+
 ## 1.5.1
 
 - The Conv2pdf API sells packs, paid once and valid 12 months from the latest pack, instead of monthly plans. A balance used up or expired gets a message that points to the packs, and the messages, the help of the Document field of Convert Office Document to PDF (create/convert_office_to_pdf) and of the PDF files field of Merge PDFs (create/merge_pdfs), and the README give the size and merge limits of the free trial and of the packs.
